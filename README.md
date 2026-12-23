@@ -15,7 +15,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
+Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint` (Biome checks), and `npm run format` (format with Biome).
 
 ## Docker
 
