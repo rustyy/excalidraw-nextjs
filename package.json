@@ -8,9 +8,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-excalidraw-fonts.mjs",
     "build": "next build",
-    "start": "next start",
     "docker:build": "docker build -t excalidraw-nextjs .",
-    "docker:run": "docker run --rm -p 3000:3000 excalidraw-nextjs",
+    "docker:run": "docker run --rm --init --read-only --tmpfs /tmp:noexec,nosuid,size=64m --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit=100 --memory=128m --cpus=1 -p 127.0.0.1:3000:3000 excalidraw-nextjs",
     "lint": "biome check .",
     "format": "biome format --write ."
   },
@@ -19,6 +18,16 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "overrides": {
+    "lodash-es": "^4.18.1",
+    "katex": "^0.19.1",
+    "@excalidraw/excalidraw": {
+      "nanoid": "^3.3.20"
+    },
+    "@excalidraw/mermaid-to-excalidraw": {
+      "nanoid": "^5.1.16"
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

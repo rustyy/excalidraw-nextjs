@@ -1,9 +1,19 @@
-node_modules
-.next
-.git
-.gitignore
-Dockerfile
-.dockerignore
-npm-debug.log*
-.env*
+# Deny everything by default to prevent host metadata, IDE state, secrets, or
+# build artifacts from leaking into the Docker build context or final image.
+*
+
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!nginx.conf
+!app
+!app/**
+!scripts
+!scripts/**
+!public
+!public/**
+
+# Always exclude OS metadata and generated assets inside allowed directories.
+**/.DS_Store
 public/excalidraw-assets
